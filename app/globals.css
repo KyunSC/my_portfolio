@@ -709,3 +709,31 @@ html {
   .finance-entry-title { font-size: 27px; }
   .finance-entry-links { justify-content: end; }
 }
+
+/* Finance sculptures use CSS volumes, keeping the hero independent of WebGL. */
+.finance-models { margin: 16px 0 22px; }
+.finance-model-viewport { height: 300px; position: relative; overflow: hidden; perspective: 850px; background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 70%); }
+.finance-model-scene { position: absolute; left: 50%; top: 70%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(var(--model-rotation)); }
+.finance-model-scene * { transform-style: preserve-3d; }
+.finance-model-floor { position: absolute; width: 280px; height: 180px; left: -140px; top: -90px; border: 1px solid var(--border); background: repeating-linear-gradient(0deg, transparent 0 29px, var(--border) 29px 30px), repeating-linear-gradient(90deg, transparent 0 39px, var(--border) 39px 40px), var(--background); box-shadow: 14px 18px 30px color-mix(in srgb, var(--foreground) 10%, transparent); }
+.finance-model-bar { position: absolute; width: 30px; height: 30px; transform: translate3d(var(--bar-x), -54px, 0); }
+.finance-model-bar > span { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--primary) 65%, var(--background)); backface-visibility: hidden; }
+.finance-bar-front, .finance-bar-back { width: 30px; height: var(--bar-height); transform-origin: top; background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--background))); }
+.finance-bar-front { top: 30px; transform: rotateX(90deg); }
+.finance-bar-back { transform: translateZ(var(--bar-height)) rotateX(-90deg); }
+.finance-bar-left, .finance-bar-right { width: var(--bar-height); height: 30px; transform-origin: left; background: color-mix(in srgb, var(--primary) 65%, var(--foreground)); }
+.finance-bar-left { transform: translateZ(var(--bar-height)) rotateY(90deg); }
+.finance-bar-right { left: 30px; transform: rotateY(-90deg); }
+.finance-bar-top { width: 30px; height: 30px; transform: translateZ(var(--bar-height)); background: color-mix(in srgb, var(--primary) 45%, var(--background)); }
+.finance-coin-stack { position: absolute; width: 48px; height: 48px; top: 28px; }
+.finance-coin-stack-0 { left: 18px; }
+.finance-coin-stack-1 { left: 72px; top: 18px; }
+.finance-model-coin { position: absolute; width: 48px; height: 48px; }
+.finance-coin-edge, .finance-coin-face { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--primary); background: color-mix(in srgb, var(--primary) 65%, var(--background)); }
+.finance-coin-face { display: grid; place-items: center; transform: translateZ(6px); background: var(--background); color: var(--primary); font: italic 28px Georgia, serif; outline: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: -5px; }
+.finance-model-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; font-family: var(--font-geist-mono), monospace; color: var(--muted-foreground); font-size: 8px; letter-spacing: .04em; }
+.finance-model-controls label { flex-basis: 100%; }
+.finance-model-controls input { flex: 1; width: 100px; min-width: 0; height: 24px; cursor: ew-resize; accent-color: var(--primary); }
+.finance-model-controls button { min-height: 32px; cursor: pointer; font-size: 10px; color: var(--primary); }
+.finance-model-controls input:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (max-width: 380px) { .finance-model-scene { scale: .85; } }

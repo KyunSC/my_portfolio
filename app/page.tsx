@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import SectionHeading from "@/components/SectionHeading";
 import MotionSection from "@/components/MotionSection";
 import HeroSection from "@/components/HeroSection";
+import FinanceModels from "@/components/FinanceModels";
 import StatCard from "@/components/StatCard";
 import SkillIcon from "@/components/SkillIcon";
 import ExperienceTerminal from "@/components/ExperienceTerminal";
@@ -79,14 +80,7 @@ export default function Home() {
             </div>
             <figure className="finance-cover">
               <div className="finance-cover-label"><span>FIELD NOTES</span><span>001 / MARKET DATA</span></div>
-              <div className="finance-engraving" aria-hidden="true">
-                <svg viewBox="0 0 520 360" fill="none">
-                  <defs><pattern id="finance-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="currentColor" strokeWidth=".6" /></pattern></defs>
-                  {[0,1,2,3,4,5].map(i => <g key={i} transform={`translate(${50+i*65} ${258-i*29})`}><path d="M0 0L28 -16L56 0L28 16Z" fill="var(--background)" stroke="currentColor"/><path d={`M0 0V${60+i*13}L28 ${76+i*13}V16Z`} fill="url(#finance-hatch)" stroke="currentColor"/><path d={`M28 16L56 0V${60+i*13}L28 ${76+i*13}Z`} fill="var(--background)" stroke="currentColor"/></g>)}
-                  <path d="M38 213L446 31M434 31H446V43" stroke="currentColor" strokeWidth="1.3"/>
-                  <circle cx="446" cy="31" r="20" stroke="currentColor" strokeDasharray="2 4"/>
-                </svg>
-              </div>
+              <FinanceModels />
               <figcaption><span className="finance-eyebrow">ON TURNING CURIOSITY INTO CODE</span><h2>A closer look<br />at the markets.</h2><p>A live engine that recomputes options-implied support and resistance every five minutes. Built with Python, PyTorch and Azure.</p><Button asChild variant="link" className="px-0"><a href={IN_PROGRESS_PROJECTS[0].link} target="_blank" rel="noopener noreferrer">Inside the project <ArrowUpRight size={16} /></a></Button></figcaption>
             </figure>
             <aside className="finance-margin-notes"><span className="finance-eyebrow">AT A GLANCE</span><div><b>01</b><p>Software developer<br />Based in Montréal</p></div><div><b>02</b><p>Full-stack systems<br />From API to interface</p></div><div><b>03</b><p>Always curious<br />Currently building</p></div><a href="#contact">Let’s talk <ArrowUpRight size={14} /></a></aside>

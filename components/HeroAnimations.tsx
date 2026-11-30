@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export default function HeroAnimations({ children }: { children: React.ReactNode }) {
   const shouldReduceMotion = useReducedMotion();

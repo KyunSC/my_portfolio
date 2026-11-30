@@ -79,9 +79,6 @@ export default function RootLayout({
                 document.documentElement.classList.add('dark');
               }
               try {
-                var t = localStorage.getItem('theme');
-                if (t === 'default') document.documentElement.removeAttribute('data-theme');
-                else if (t) document.documentElement.setAttribute('data-theme', t);
                 var f = localStorage.getItem('f1-team');
                 if (f) document.documentElement.setAttribute('data-f1-team', f);
               } catch (e) {}

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { fadeUp, fadeIn, fadeLeft, fadeRight, defaultTransition } from "@/lib/motion";
 
 const variantMap: Record<string, Variants> = {

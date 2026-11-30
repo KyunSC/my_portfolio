@@ -15,8 +15,10 @@ const THEMES: { id: ThemeId; label: string; swatch: string }[] = [
   { id: "finance", label: "Finance", swatch: "#c5ed85" },
 ];
 
-// Tiny external store backed by localStorage so the active theme can be read
-// without a setState-in-effect (the inline <head> script applies it pre-paint).
+// Each page starts in F1. Share explicit theme changes between open tabs.
+const themeChannel = typeof window !== "undefined" && "BroadcastChannel" in window
+  ? new BroadcastChannel("portfolio-theme")
+  : null;
 const listeners = new Set<() => void>();
 
 function subscribe(cb: () => void) {
@@ -27,37 +29,22 @@ function subscribe(cb: () => void) {
 }
 
 function getSnapshot(): ThemeId {
-  const stored = localStorage.getItem("theme") as ThemeId | null;
-  return stored && THEMES.some((t) => t.id === stored) ? stored : "f1";
+  const theme = document.documentElement.dataset.theme;
+  return theme === "finance" || theme === "f1" ? theme : "default";
 }
 
-function setThemeAttribute(id: ThemeId) {
+function applyTheme(id: ThemeId) {
   if (id === "default") {
     document.documentElement.removeAttribute("data-theme");
   } else {
     document.documentElement.setAttribute("data-theme", id);
   }
-}
-
-function notify() {
   listeners.forEach((cb) => cb());
 }
 
-function applyTheme(id: ThemeId) {
-  localStorage.setItem("theme", id);
-  setThemeAttribute(id);
-  notify();
-}
-
-// Registered once so <html data-theme> follows other tabs even with no
-// subscriber mounted. Sync is silent: the flyby only plays from a click.
-if (typeof window !== "undefined") {
-  window.addEventListener("storage", (event) => {
-    if (event.key !== "theme" && event.key !== null) return;
-    setThemeAttribute(getSnapshot());
-    notify();
-  });
-}
+themeChannel?.addEventListener("message", ({ data }) => {
+  if (THEMES.some((theme) => theme.id === data)) applyTheme(data);
+});
 
 export default function ThemeSwitcher() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, () => "f1" as ThemeId);
@@ -108,6 +95,7 @@ export default function ThemeSwitcher() {
     const changed = id !== theme;
     if (changed) setShowInvite(false);
     applyTheme(id);
+    themeChannel?.postMessage(id);
     setOpen(false);
     if (changed) {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
